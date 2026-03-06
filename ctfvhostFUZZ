@@ -1,0 +1,51 @@
+#!/bin/bash
+
+if [ -z "$1" ]; then
+    echo "Usage: $0 example.com"
+    exit 1
+fi
+
+DOMAIN=$1
+
+OUTDIR="$HOME/fuzz_results/$DOMAIN"
+mkdir -p "$OUTDIR"
+
+DATE=$(date +%F_%H-%M)
+
+echo "Choose a wordlist:"
+echo "1) top5000 (fast)"
+echo "2) top20000"
+echo "3) top110000"
+
+read -p "Enter choice: " choice
+
+case $choice in
+1)
+WORDLIST="/snap/seclists/current/Discovery/DNS/subdomains-top1million-5000.txt"
+;;
+2)
+WORDLIST="/snap/seclists/current/Discovery/DNS/subdomains-top1million-20000.txt"
+;;
+3)
+WORDLIST="/snap/seclists/current/Discovery/DNS/subdomains-top1million-110000.txt"
+;;
+*)
+echo "Invalid choice"
+exit 1
+;;
+esac
+
+OUTPUT="$OUTDIR/vhost_$DATE.txt"
+
+echo ""
+echo "Target: $DOMAIN"
+echo "Wordlist: $WORDLIST"
+echo "Output: $OUTPUT"
+echo ""
+
+gobuster vhost \
+-u http://$DOMAIN \
+-w "$WORDLIST" \
+--append-domain \
+-t 50 \
+-o "$OUTPUT"

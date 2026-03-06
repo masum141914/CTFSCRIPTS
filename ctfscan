@@ -1,0 +1,32 @@
+#!/bin/bash
+
+# Simple Bash script to run an Nmap scan on a user-provided IP address
+# Usage: ./nmap_scan.sh <IP_ADDRESS>
+# Example: ./nmap_scan.sh 192.168.1.1
+
+# Check if an IP argument was provided
+if [ -z "$1" ]; then
+    echo "Usage: $0 <IP_ADDRESS>"
+    echo "Example: $0 192.168.1.1"
+    exit 1
+fi
+
+IP="$1"
+
+# Optional: Basic IP validation (very simple check)
+if ! [[ $IP =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    echo "Error: '$IP' does not appear to be a valid IPv4 address."
+    exit 1
+fi
+
+# Output file will be named like nmap_<IP>.txt
+OUTPUT_FILE="nmap_${IP}.txt"
+
+echo "Starting Nmap scan on $IP..."
+echo "Results will be saved to $OUTPUT_FILE"
+echo "Progress updates every 60 seconds."
+
+# Run the Nmap command
+nmap -sC -sV -T4 -Pn -oN "$OUTPUT_FILE" --stats-every 60s "$IP"
+
+echo "Scan complete! Results saved to $OUTPUT_FILE"

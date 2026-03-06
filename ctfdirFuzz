@@ -1,0 +1,65 @@
+#!/bin/bash
+
+if [ -z "$1" ]; then
+    echo "Usage: $0 http://target.com"
+    exit 1
+fi
+
+TARGET=$1
+DOMAIN=$(echo $TARGET | sed 's|https\?://||' | cut -d/ -f1)
+
+OUTDIR="$HOME/fuzz_results/$DOMAIN"
+mkdir -p "$OUTDIR"
+
+DATE=$(date +%F_%H-%M)
+
+echo "Choose a wordlist:"
+echo "1) common.txt (fast)"
+echo "2) big.txt"
+echo "3) DirBuster medium"
+
+read -p "Enter choice: " choice
+
+case $choice in
+1)
+WORDLIST="/snap/seclists/current/Discovery/Web-Content/common.txt"
+;;
+2)
+WORDLIST="/snap/seclists/current/Discovery/Web-Content/big.txt"
+;;
+3)
+WORDLIST="/snap/seclists/current/Discovery/Web-Content/DirBuster-2007_directory-list-2.3-medium.txt"
+;;
+*)
+echo "Invalid choice"
+exit 1
+;;
+esac
+
+echo ""
+read -p "Enable extension fuzzing? (y/n): " extchoice
+
+if [[ "$extchoice" == "y" || "$extchoice" == "Y" ]]; then
+    EXTENSIONS="php,html,txt,js,bak,zip,tar,gz,old,log,sql"
+    EXTFLAG="-e $EXTENSIONS"
+    echo "Extension fuzzing enabled"
+else
+    EXTFLAG=""
+    echo "Extension fuzzing disabled"
+fi
+
+OUTPUT="$OUTDIR/dirfuzz_$DATE.json"
+
+echo ""
+echo "Target: $TARGET"
+echo "Wordlist: $WORDLIST"
+echo "Output: $OUTPUT"
+echo ""
+
+ffuf -u "$TARGET/FUZZ" \
+-w "$WORDLIST" \
+$EXTFLAG \
+-mc 200,204,301,302,307,401,403 \
+-c -ic \
+-o "$OUTPUT" \
+-of json
