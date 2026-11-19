@@ -22,13 +22,13 @@ read -p "Enter choice: " choice
 
 case $choice in
 1)
-WORDLIST="/snap/seclists/current/Discovery/Web-Content/common.txt"
+WORDLIST="/usr/share/wordlists/seclists/Discovery/Web-Content/common.txt"
 ;;
 2)
-WORDLIST="/snap/seclists/current/Discovery/Web-Content/big.txt"
+WORDLIST="/usr/share/wordlists/seclists/Discovery/Web-Content/big.txt"
 ;;
 3)
-WORDLIST="/snap/seclists/current/Discovery/Web-Content/DirBuster-2007_directory-list-2.3-medium.txt"
+WORDLIST="/usr/share/wordlists/seclists/Discovery/Web-Content/DirBuster-2007_directory-list-2.3-medium.txt"
 ;;
 *)
 echo "Invalid choice"

@@ -21,13 +21,13 @@ read -p "Enter choice: " choice
 
 case $choice in
 1)
-WORDLIST="/snap/seclists/current/Discovery/DNS/subdomains-top1million-5000.txt"
+WORDLIST="/usr/share/wordlists/seclists/Discovery/DNS/subdomains-top1million-5000.txt"
 ;;
 2)
-WORDLIST="/snap/seclists/current/Discovery/DNS/subdomains-top1million-20000.txt"
+WORDLIST="/usr/share/wordlists/seclists/Discovery/DNS/subdomains-top1million-20000.txt"
 ;;
 3)
-WORDLIST="/snap/seclists/current/Discovery/DNS/subdomains-top1million-110000.txt"
+WORDLIST="/usr/share/wordlists/seclists/Discovery/DNS/subdomains-top1million-110000.txt"
 ;;
 *)
 echo "Invalid choice"
